@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sakshi Kumari portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Interactive personal portfolio of a computer science student, set on a lotus pond. Flowers drift away from the cursor, tapping the water scatters petals and ripples, and a switch toggles day and night or hides the text to see only the pond. Sections cover about, education, projects, skills, certifications and contact.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a full-screen lotus pond on a fixed canvas; content floats above it as frosted panels. Boldness lives in the pond and the oversized serif name; everything else stays quiet. */
+:root{
+  --bg:#bfe9ef;
+  --fg:#0c2b3b;
+  --muted:#3b5f72;
+  --panel:rgba(255,255,255,.66);
+  --line:rgba(255,255,255,.8);
+  --accent:#c8431d;
+  --on-accent:#ffffff;
+  --chip:rgba(12,43,59,.09);
+  --chip-hover:rgba(12,43,59,.17);
+  --glow:0 0 32px rgba(255,255,255,.55);
+  --focus:#0b5fa5;
+  --display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#071a2e;--fg:#e9f4f8;--muted:#a3c0cf;--panel:rgba(7,24,44,.62);--line:rgba(150,200,235,.24);
+    --accent:#ff9a5c;--on-accent:#1b0e05;--chip:rgba(233,244,248,.1);--chip-hover:rgba(233,244,248,.2);
+    --glow:0 0 32px rgba(0,8,24,.7);--focus:#8ec9ff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#071a2e;--fg:#e9f4f8;--muted:#a3c0cf;--panel:rgba(7,24,44,.62);--line:rgba(150,200,235,.24);
+  --accent:#ff9a5c;--on-accent:#1b0e05;--chip:rgba(233,244,248,.1);--chip-hover:rgba(233,244,248,.2);
+  --glow:0 0 32px rgba(0,8,24,.7);--focus:#8ec9ff;color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-block:0 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+#pond{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+
+/* header */
+header.bar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-top:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 8px 8px 18px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+}
+.mark{font-family:var(--display);font-size:1.5rem;letter-spacing:.01em;text-decoration:none}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{padding:6px 12px;border-radius:999px;text-decoration:none;font-size:.92rem;color:var(--muted);transition:background .2s,color .2s}
+nav.links a:hover{background:var(--chip);color:var(--fg)}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:var(--chip);color:var(--fg);transition:background .2s;flex:none;
+}
+.icon-btn:hover{background:var(--chip-hover)}
+@media (max-width:620px){nav.links{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(56px,13vw,132px) clamp(40px,8vw,72px)}
+.hello{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,4vw,2.3rem);margin:0 0 4px;text-shadow:var(--glow)}
+h1{
+  font-family:var(--display);font-weight:400;font-size:clamp(3.5rem,14vw,9.5rem);line-height:.92;letter-spacing:-.02em;
+  margin:0;text-wrap:balance;text-shadow:var(--glow);
+}
+.tagline{max-width:34rem;font-size:clamp(1.05rem,2.4vw,1.3rem);margin:24px 0 0;text-shadow:var(--glow)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.pills li{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:.9rem;
+  background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;
+  font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s;
+}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--fg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn:hover{transform:translateY(-2px)}
+.hint{margin:22px 0 0;font-family:var(--mono);font-size:.82rem;color:var(--muted);text-shadow:var(--glow)}
+
+/* sections */
+section{padding-top:56px;scroll-margin-top:84px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,2.9rem);line-height:1.05;margin:0 0 20px;text-shadow:var(--glow)}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 8px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+}
+p{margin:0 0 14px;max-width:65ch}
+.panel p:last-child{margin-bottom:0}
+
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+@media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.edu li{display:grid;gap:2px}
+.edu .when{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.edu .what{font-weight:700}
+.edu .where{color:var(--muted);font-size:.95rem}
+.langs{margin-top:18px;font-size:.95rem;color:var(--muted)}
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.projects .featured{grid-column:1/-1}
+.badge{
+  display:inline-block;margin-bottom:12px;padding:3px 12px;border-radius:999px;
+  background:var(--accent);color:var(--on-accent);font-family:var(--mono);font-size:.76rem;font-weight:500;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{font-family:var(--mono);font-size:.78rem;padding:3px 10px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.proj-for{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0 0 6px}
+
+.skillgrid{display:grid;gap:18px}
+.group{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:560px){.group{grid-template-columns:minmax(0,1fr);gap:8px}}
+.group dt{font-family:var(--mono);font-size:.82rem;color:var(--muted);padding-top:9px}
+.group dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:inherit;font-weight:500;border:0;background:var(--chip);color:var(--fg);padding:8px 16px;border-radius:999px;
+  cursor:pointer;transition:background .2s,transform .2s;
+}
+.chip:hover{background:var(--chip-hover);transform:translateY(-2px)}
+.soft{margin-top:20px;color:var(--muted);font-size:.95rem}
+
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.certs li{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.certs li:last-child{border-bottom:0;padding-bottom:0}
+.certs .meta{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+.contact{display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.row .k{font-family:var(--mono);font-size:.8rem;color:var(--muted);width:76px;flex:none}
+.row .v{font-weight:500;overflow-wrap:anywhere;min-width:0}
+.mini{font:inherit;font-size:.82rem;border:1px solid var(--line);background:transparent;color:var(--fg);padding:3px 12px;border-radius:999px;cursor:pointer}
+.mini:hover{background:var(--chip)}
+footer{padding-top:48px;font-family:var(--mono);font-size:.8rem;color:var(--muted);text-shadow:var(--glow)}
+
+/* text on/off switch */
+.switch{
+  position:fixed;z-index:6;left:50%;transform:translateX(-50%);
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:inline-flex;align-items:center;gap:12px;padding:8px 10px 8px 18px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel);color:var(--fg);font:inherit;font-weight:500;cursor:pointer;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.track{width:44px;height:26px;border-radius:999px;background:var(--chip-hover);position:relative;transition:background .25s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--fg);transition:transform .25s}
+.switch[aria-checked="true"] .track{background:var(--accent)}
+.switch[aria-checked="true"] .track::after{transform:translateX(18px);background:var(--on-accent)}
+main,header nav.links{transition:opacity .5s,visibility .5s}
+.pond-only main,.pond-only header nav.links{opacity:0;visibility:hidden;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<canvas id="pond" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="mark" href="#top" aria-label="Sakshi Kumari, back to top">Sakshi K.</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch to night"></button>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <p class="hello">namaste, I'm</p>
+      <h1>Sakshi Kumari</h1>
+      <p class="tagline">A computer science student who likes turning problems into working software. Python, Java and PHP, plus a growing curiosity for AI and machine learning.</p>
+      <ul class="pills">
+        <li><span class="dot"></span>Durgapur, West Bengal</li>
+        <li>Smart India Hackathon 2025 Grand Finale</li>
+        <li>Open to entry-level software roles</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <p class="hint">Move your cursor to nudge the flowers. Tap the water to scatter petals.</p>
+    </div>
+
+    <section id="about">
+      <h2>About me</h2>
+      <div class="about panel">
+        <div>
+          <p>I'm in my B.Tech in Computer Science and Engineering, graduating in 2027. Before that I completed a diploma in Computer Science and Technology, which is where I built my first database-driven web project.</p>
+          <p>I enjoy the part of a project where a vague problem turns into a clear plan. At Smart India Hackathon 2025 my team reached the Grand Finale with a railway safety idea, and I'm looking for an entry-level software development role where I can keep building and learning.</p>
+          <p class="langs">Languages I speak: English, Hindi, Bengali.</p>
+        </div>
+        <ul class="edu" aria-label="Education">
+          <li>
+            <span class="when">Expected 2027</span>
+            <span class="what">B.Tech, Computer Science &amp; Engineering</span>
+            <span class="where">Dr. B.C. Roy Engineering College, Durgapur · CGPA 7.0/10</span>
+          </li>
+          <li>
+            <span class="when">2021 – 2024</span>
+            <span class="what">Diploma, Computer Science &amp; Technology</span>
+            <span class="where">Women's Polytechnic, Kolkata · 67%</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="panel featured">
+          <span class="badge">SIH 2025 Grand Finale</span>
+          <h3>Smart Rail-Tracking and Anti-Collision System</h3>
+          <p>An intelligent railway safety solution aimed at reducing collision risks. Together with my team I worked on identifying the problem, developing ideas and designing the technical solution, and we reached the finalist stage of Smart India Hackathon 2025.</p>
+          <ul class="tags"><li>Team project</li><li>Railway safety</li><li>Problem solving</li></ul>
+        </article>
+        <article class="panel">
+          <p class="proj-for">B.Tech academic project</p>
+          <h3>Library Management System</h3>
+          <p>A web-based system to organise and manage library information. Python handles the application logic, SQL stores and manages the data, and HTML with PHP power the interface.</p>
+          <ul class="tags"><li>Python</li><li>SQL</li><li>HTML</li><li>PHP</li></ul>
+        </article>
+        <article class="panel">
+          <p class="proj-for">Diploma academic project</p>
+          <h3>Hospital Management System</h3>
+          <p>A system for managing and organising basic hospital information. SQL covers the database, C covers the system logic, and HTML with PHP build the web interface.</p>
+          <ul class="tags"><li>SQL</li><li>PHP</li><li>C</li><li>HTML</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="panel">
+        <dl class="skillgrid">
+          <div class="group"><dt>Languages</dt><dd><button class="chip" type="button">Python</button><button class="chip" type="button">Java</button><button class="chip" type="button">C</button></dd></div>
+          <div class="group"><dt>Web</dt><dd><button class="chip" type="button">HTML</button><button class="chip" type="button">PHP</button></dd></div>
+          <div class="group"><dt>Database</dt><dd><button class="chip" type="button">SQL</button></dd></div>
+          <div class="group"><dt>AI &amp; ML</dt><dd><button class="chip" type="button">AI and ML basics</button></dd></div>
+          <div class="group"><dt>Core</dt><dd><button class="chip" type="button">Problem solving</button><button class="chip" type="button">OOP fundamentals</button></dd></div>
+          <div class="group"><dt>Tools</dt><dd><button class="chip" type="button">MS Office</button></dd></div>
+        </dl>
+        <p class="soft">Quick learner, teamwork and collaboration, communication, time management, adaptability.</p>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <div class="panel">
+        <ul class="certs">
+          <li><span>Smart India Hackathon 2025, Grand Finale participation</span><span class="meta">Certificate</span></li>
+          <li><span>Entrepreneurship-cum-Skill Development Programme in Artificial Intelligence and Machine Learning</span><span class="meta">MSME · 2026</span></li>
+          <li><span>IgniteX 2.0, participation</span><span class="meta">IMI Kolkata · 2026</span></li>
+          <li><span>Software Engineering Job Simulation</span><span class="meta">JPMorgan Chase &amp; Co. · Forage</span></li>
+          <li><span>Google Gemini Certification</span><span class="meta">Google</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Say hello</h2>
+      <div class="panel contact">
+        <p>I'm looking for an entry-level software development opportunity. The quickest way to reach me is email.</p>
+        <div class="row"><span class="k">Email</span><span class="v" id="em">singhsakshi1335@gmail.com</span><button class="mini" type="button" data-copy="singhsakshi1335@gmail.com" data-target="em">Copy</button></div>
+        <div class="row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/sakshi-kumari-96b045335/" target="_blank" rel="noopener">sakshi-kumari-96b045335</a></div>
+        <div class="row"><span class="k">Based in</span><span class="v">Durgapur, Paschim Bardhaman, West Bengal</span></div>
+      </div>
+    </section>
+
+    <footer>Sakshi Kumari · Durgapur · drag your cursor through the pond before you go.</footer>
+  </main>
+</div>
+
+<button class="switch" id="textSwitch" type="button" role="switch" aria-checked="true"><span>text</span><span class="track" aria-hidden="true"></span></button>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isDark(){var t=root.dataset.theme;return t?t==='dark':mq.matches}
+
+  /* theme toggle */
+  var themeBtn=document.getElementById('theme');
+  var MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  var SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function paintThemeBtn(){var d=isDark();themeBtn.innerHTML=d?SUN:MOON;themeBtn.setAttribute('aria-label',d?'Switch to day':'Switch to night')}
+  try{var saved=localStorage.getItem('sk-theme');if(saved)root.dataset.theme=saved}catch(e){}
+  paintThemeBtn();
+  themeBtn.addEventListener('click',function(){
+    var t=isDark()?'light':'dark';root.dataset.theme=t;
+    try{localStorage.setItem('sk-theme',t)}catch(e){}
+    paintThemeBtn();
+  });
+  if(mq.addEventListener)mq.addEventListener('change',paintThemeBtn);
+
+  /* text switch */
+  var sw=document.getElementById('textSwitch');
+  sw.addEventListener('click',function(){
+    var on=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',on?'true':'false');
+    root.classList.toggle('pond-only',!on);
+  });
+
+  /* copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    function flash(msg){var o=b.textContent;b.textContent=msg;setTimeout(function(){b.textContent=o},1500)}
+    b.addEventListener('click',function(){
+      var ok=function(){flash('Copied')};
+      var fallback=function(){
+        var el=document.getElementById(b.dataset.target),r=document.createRange();
+        r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);flash('Selected');
+      };
+      try{navigator.clipboard.writeText(b.dataset.copy).then(ok,fallback)}catch(e){fallback()}
+    });
+  });
+
+  /* ---------- pond ---------- */
+  var cv=document.getElementById('pond'),cx=cv.getContext('2d');
+  var W=0,H=0,DPR=1;
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize();window.addEventListener('resize',resize);
+
+  function palette(){
+    if(isDark())return{g:['#0b2646','#0e3c60','#06172c'],caus:'160,205,255',cA:.075,vig:'rgba(0,4,18,.6)',pad:'#2f7a58',padE:'#1d5740',glint:'210,230,255',shadow:.3,moon:true};
+    return{g:['#93e6ec','#47b3cf','#2a86ae'],caus:'255,255,255',cA:.17,vig:'rgba(0,52,72,.3)',pad:'#5bbb76',padE:'#3d9358',glint:'255,255,255',shadow:.2,moon:false};
+  }
+
+  var ptr={x:-999,y:-999,t:-99999,lx:-999,ly:-999};
+  var ripples=[];
+
+  function addRipple(x,y,max,delay){ripples.push({x:x,y:y,r:2,max:max,a:.7,wait:delay||0})}
+  window.pondRipple=function(x,y){addRipple(x,y,120,0);addRipple(x,y,70,160)};
+
+  /* lotus, small flowers and loose petals */
+  var floats=[],petals=[];
+  var TONES=[['#ff7fae','#ffc4da'],['#f6a6c9','#ffe3ef'],['#fff1f6','#ffffff'],['#c9a2ff','#eadcff']];
+  function makeFloats(){
+    floats=[];
+    var small=W<600,nL=small?5:9,nF=small?6:12,n=nL+nF,cols=Math.max(2,Math.round(Math.sqrt(n*W/H))),rows=Math.ceil(n/cols);
+    for(var i=0;i<n;i++){
+      var lotus=i%2===0&&i/2<nL;
+      floats.push({lotus:lotus,
+        x:(i%cols+.2+Math.random()*.6)/cols*W,y:(Math.floor(i/cols)+.2+Math.random()*.6)/rows*H,
+        r:lotus?(small?24:34)+Math.random()*(small?10:20):9+Math.random()*7,
+        pad:lotus&&i%4===0,tone:TONES[Math.floor(i/2)%TONES.length],
+        rot:Math.random()*6.283,ph:Math.random()*10,vx:0,vy:0});
+    }
+  }
+  makeFloats();
+  var lastW=W;
+  window.addEventListener('resize',function(){if(W!==lastW){lastW=W;makeFloats()}});
+
+  function petal(c,len,wid){
+    c.beginPath();c.moveTo(0,0);
+    c.bezierCurveTo(len*.25,-wid,len*.75,-wid*.8,len,0);
+    c.bezierCurveTo(len*.75,wid*.8,len*.25,wid,0,0);c.fill();
+  }
+  function drawPad(c,r,P){
+    c.fillStyle=P.pad;c.strokeStyle=P.padE;c.lineWidth=1.5;
+    c.beginPath();c.moveTo(0,0);c.arc(0,0,r,.3,6.283-.3);c.closePath();c.fill();c.stroke();
+    c.beginPath();for(var k=1;k<8;k++){var a=k/8*6.283;c.moveTo(0,0);c.lineTo(Math.cos(a)*r*.82,Math.sin(a)*r*.82)}c.stroke();
+  }
+  function drawFloat(c,f,t,P,dt){
+    var move=reduce?0:1;
+    if(t-ptr.t<700){
+      var dx=f.x-ptr.x,dy=f.y-ptr.y,d=Math.hypot(dx,dy)||1,reach=f.r+90;
+      if(d<reach){var push=(1-d/reach)*.35*dt*move;f.vx+=dx/d*push;f.vy+=dy/d*push}
+    }
+    f.vx*=Math.pow(.96,dt);f.vy*=Math.pow(.96,dt);
+    f.x+=(f.vx+Math.sin(t*.00016+f.ph)*.18*move)*dt;f.y+=(f.vy+(Math.cos(t*.00012+f.ph)*.1+.05)*move)*dt;
+    var m=f.r*2;
+    if(f.x<-m)f.x=W+m;if(f.x>W+m)f.x=-m;if(f.y<-m)f.y=H+m;if(f.y>H+m)f.y=-m;
+    var r=f.r,spin=f.rot+t*.00005*move*(f.ph>5?1:-1);
+    c.save();c.translate(f.x,f.y);
+    c.fillStyle='rgba(0,25,35,'+P.shadow+')';c.beginPath();c.ellipse(6,10,r*1.05,r*.95,0,0,6.283);c.fill();
+    c.rotate(spin);
+    if(f.pad)drawPad(c,r*1.55,P);
+    if(P.moon&&f.lotus){var gl=c.createRadialGradient(0,0,0,0,0,r*1.8);gl.addColorStop(0,'rgba(255,190,220,.22)');gl.addColorStop(1,'rgba(255,190,220,0)');c.fillStyle=gl;c.fillRect(-r*2,-r*2,r*4,r*4)}
+    if(f.lotus){
+      var layers=[[10,1.15,.26,0],[9,.88,.23,1],[7,.58,.18,0]];
+      for(var L=0;L<3;L++){
+        var l=layers[L];
+        for(var k=0;k<l[0];k++){
+          c.save();c.rotate(k/l[0]*6.283+L*.33);
+          c.fillStyle=f.tone[l[3]];c.strokeStyle='rgba(150,40,90,.22)';c.lineWidth=1;
+          petal(c,r*l[1],r*l[2]*1.4);c.stroke();c.restore();
+        }
+      }
+      c.fillStyle='#ffd54a';c.beginPath();c.arc(0,0,r*.2,0,6.283);c.fill();
+      c.fillStyle='#e0951f';for(k=0;k<7;k++){var a=k/7*6.283;c.beginPath();c.arc(Math.cos(a)*r*.12,Math.sin(a)*r*.12,r*.028,0,6.283);c.fill()}
+    }else{
+      for(k=0;k<5;k++){c.save();c.rotate(k/5*6.283);c.fillStyle='#fffaf0';petal(c,r*1.3,r*.7);c.restore()}
+      c.fillStyle='#ffc533';c.beginPath();c.arc(0,0,r*.34,0,6.283);c.fill();
+    }
+    c.restore();
+  }
+
+  var blobs=[];for(var i=0;i<9;i++)blobs.push({bx:Math.random(),by:Math.random(),r:140+Math.random()*180,sp:.00008+Math.random()*.00012,ph:Math.random()*10});
+  var glints=[];for(i=0;i<46;i++)glints.push({x:Math.random(),y:Math.random(),ph:Math.random()*10,sp:.0006+Math.random()*.001});
+
+  window.addEventListener('pointermove',function(e){
+    var now=performance.now();ptr.x=e.clientX;ptr.y=e.clientY;ptr.t=now;
+    if(!reduce&&Math.hypot(e.clientX-ptr.lx,e.clientY-ptr.ly)>70){addRipple(e.clientX,e.clientY,60,0);ptr.lx=e.clientX;ptr.ly=e.clientY}
+  });
+  window.addEventListener('pointerdown',function(e){
+    var now=performance.now();
+    ptr.x=-999;ptr.y=-999;
+    for(var k=0;k<7;k++){var a=k/7*6.283+Math.random();petals.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*(1+Math.random()),vy:Math.sin(a)*(1+Math.random()),a:a,born:now,c:TONES[k%2][k%3?0:1]})}
+    addRipple(e.clientX,e.clientY,150,0);addRipple(e.clientX,e.clientY,95,200);
+  });
+
+  var last=performance.now();
+  function frame(now){
+    var dt=Math.min((now-last)/16.667,3);last=now;
+    var P=palette(),c=cx;
+    var g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,P.g[0]);g.addColorStop(.5,P.g[1]);g.addColorStop(1,P.g[2]);
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+    if(P.moon){var mg=c.createRadialGradient(W*.8,H*.15,0,W*.8,H*.15,Math.max(W,H)*.5);mg.addColorStop(0,'rgba(190,215,255,.16)');mg.addColorStop(1,'rgba(190,215,255,0)');c.fillStyle=mg;c.fillRect(0,0,W,H)}
+    /* caustics */
+    c.globalCompositeOperation='lighter';
+    for(var i=0;i<blobs.length;i++){
+      var b=blobs[i],bx=(b.bx+Math.sin(now*b.sp+b.ph)*.12)*W,by=(b.by+Math.cos(now*b.sp*1.3+b.ph)*.12)*H;
+      var rg=c.createRadialGradient(bx,by,0,bx,by,b.r);rg.addColorStop(0,'rgba('+P.caus+','+P.cA+')');rg.addColorStop(1,'rgba('+P.caus+',0)');
+      c.fillStyle=rg;c.fillRect(bx-b.r,by-b.r,b.r*2,b.r*2);
+    }
+    c.globalCompositeOperation='source-over';
+    /* glints */
+    for(i=0;i<glints.length;i++){
+      var q=glints[i],al=Math.max(0,Math.sin(now*q.sp+q.ph))*(P.moon?.55:.45);
+      if(al>.02){c.fillStyle='rgba('+P.glint+','+al+')';c.beginPath();c.arc(q.x*W,q.y*H,1.6,0,6.283);c.fill()}
+    }
+    /* flowers */
+    for(i=0;i<floats.length;i++)drawFloat(c,floats[i],now,P,dt);
+    /* petals dropped by tapping */
+    for(i=petals.length-1;i>=0;i--){
+      var pt=petals[i],age=now-pt.born;
+      if(age>5000){petals.splice(i,1);continue}
+      pt.vx*=Math.pow(.97,dt);pt.vy*=Math.pow(.97,dt);pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;
+      c.save();c.translate(pt.x,pt.y);c.rotate(pt.a+age*.0004);c.globalAlpha=Math.min(1,(5000-age)/1500);
+      c.fillStyle=pt.c;petal(c,16,7);c.restore();
+    }
+    /* ripples */
+    c.lineWidth=2;
+    for(i=ripples.length-1;i>=0;i--){
+      var rp=ripples[i];
+      if(rp.wait>0){rp.wait-=dt*16.667;continue}
+      rp.r+=(rp.max-rp.r)*.035*dt+.6*dt;rp.a-=.011*dt;
+      if(rp.a<=0||rp.r>=rp.max){ripples.splice(i,1);continue}
+      c.strokeStyle='rgba(255,255,255,'+rp.a*.9+')';c.beginPath();c.arc(rp.x,rp.y,rp.r,0,6.283);c.stroke();
+      c.strokeStyle='rgba(255,255,255,'+rp.a*.35+')';c.beginPath();c.arc(rp.x,rp.y,rp.r*.72,0,6.283);c.stroke();
+    }
+    /* vignette */
+    var vg=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,P.vig);
+    c.fillStyle=vg;c.fillRect(0,0,W,H);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* skill chips drop a ripple on the pond */
+  document.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      var r=ch.getBoundingClientRect();window.pondRipple(r.left+r.width/2,r.top+r.height/2);
+    });
+  });
+})();
+</script>
+
+</body></html>
